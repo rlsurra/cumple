@@ -125,6 +125,12 @@
   .moments h2{
     font-family:'Great Vibes',cursive;font-weight:400;font-size:44px;color:var(--gold);text-align:center;
   }
+  .moments .intro{max-width:520px;margin:10px auto 18px;padding:0 24px;text-align:center;font-size:16px;line-height:1.7;opacity:.92}
+  .quote{margin:0;text-align:center;position:relative;padding-top:44px}
+  .quote::before{
+    content:'\201C';position:absolute;top:-6px;left:0;right:0;font-family:'Great Vibes',cursive;font-size:96px;line-height:1;color:var(--gold);
+  }
+  .quote blockquote{font-size:19px;line-height:1.7;font-style:italic;color:var(--cream)}
   .moments .hint{text-align:center;font-size:14px;opacity:.75;margin-top:2px}
   .gallery{
     display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
@@ -166,6 +172,29 @@
   .lb-prev{left:calc(50% - 60px)}
   .lb-next{right:calc(50% - 60px)}
   .lb-count{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:0;right:0;text-align:center;font-size:14px;opacity:.75;pointer-events:none}
+
+  /* ---------- Pistas de los regalos ---------- */
+  [hidden]{display:none!important}
+  .clues .btn{margin-top:4px}
+  .clues .btn.locked{opacity:.6;filter:grayscale(.3);box-shadow:none}
+  .card p.clue-note{font-size:15px;line-height:1.6;text-align:center;opacity:.9;margin-top:14px}
+  .clue-note:empty{display:none}
+  .clue-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .clue{
+    aspect-ratio:1;border-radius:20px;border:1.5px dashed var(--line);background:rgba(255,255,255,.07);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    font:inherit;color:var(--cream);cursor:pointer;transition:opacity .3s;
+  }
+  .clue .box{font-size:46px;line-height:1}
+  .clue .n{font-size:13px;opacity:.8}
+  .clue.next{border-color:var(--gold);animation:beat 1.6s ease-in-out infinite}
+  .clue:disabled{opacity:.4;cursor:default}
+  .clue.open{
+    background:var(--cream);border:1.5px solid var(--gold);padding:10%;cursor:default;opacity:1;
+    animation:pop .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  .clue.open svg{width:100%;height:100%}
+  @keyframes pop{0%{transform:scale(.5) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
 
   /* ---------- Botón de música ---------- */
   .music{
@@ -227,8 +256,15 @@
     </div>
   </section>
 
+  <section>
+    <figure class="card reveal quote">
+      <blockquote>El secreto, querida Alicia, es rodearse de personas que te hagan sonreír el corazón. Es entonces, y sólo entonces, que estarás en el País de las Maravillas.</blockquote>
+    </figure>
+  </section>
+
   <section class="moments reveal">
-    <h2>Momentos</h2>
+    <h2>Tu sonrisa</h2>
+    <p class="intro">No busqué fotos de cuando eras chiquita ni historias de otras épocas. De dónde venimos importa, y nos define, pero hoy quiero celebrar tu presente. Estos son momentos en los que fuiste feliz, y en todos se repite lo mismo: esa sonrisa que me hace sonreír el corazón.</p>
     <p class="hint">Deslizá para ver más · tocá para agrandar</p>
     <div class="gallery" id="gallery">
       <button class="polaroid"><img src="fotos/05.jpg" alt="" loading="lazy" width="1200" height="1600"><span>esa sonrisa</span></button>
@@ -250,9 +286,79 @@
       <div class="ico">💞</div>
       <p>Gracias por tu amor, tu generosidad y todo ese compañerismo que hace que mi vida sea mucho más linda desde que estamos juntos. No sabés cuánto valoro todos los momentos compartidos, y aunque esta vez la distancia se haga notar, siento cerquita tu risa y tus ganas de vivir.</p>
       <p>Espero que arranques tus 40 llena de cosas lindas, como todo lo que vos das.</p>
-      <div class="sign">Te quiero ♥</div>
+      <div class="sign">Te amo ♥</div>
     </div>
   </section>
+
+  <section>
+    <div class="card reveal clues" id="clues">
+      <div class="ico">🎀</div>
+      <button class="btn" id="cluesBtn">Quiero conocer pistas de mis regalos</button>
+      <p class="clue-note" id="cluesNote"></p>
+      <div class="clue-grid" id="clueGrid" hidden>
+        <button class="clue"><span class="box">🎁</span><span class="n">Regalo 1</span></button>
+        <button class="clue"><span class="box">🎁</span><span class="n">Regalo 2</span></button>
+        <button class="clue"><span class="box">🎁</span><span class="n">Regalo 3</span></button>
+        <button class="clue"><span class="box">🎁</span><span class="n">Regalo 4</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dibujos de las pistas: ramo, corazón, avión y cena -->
+  <template id="clue1">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <g id="flower"><circle cx="0" cy="-7" r="6.5"/><circle cx="6.7" cy="-2.2" r="6.5"/><circle cx="4.1" cy="5.7" r="6.5"/><circle cx="-4.1" cy="5.7" r="6.5"/><circle cx="-6.7" cy="-2.2" r="6.5"/><circle r="4.5" fill="#f7c948"/></g>
+      </defs>
+      <g stroke="#5aa65e" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M60 96 L40 46M60 96 L60 36M60 96 L80 46M60 96 L30 62M60 96 L90 62"/>
+      </g>
+      <ellipse cx="47" cy="66" rx="9" ry="4" fill="#6fbf73" transform="rotate(-40 47 66)"/>
+      <ellipse cx="73" cy="66" rx="9" ry="4" fill="#6fbf73" transform="rotate(40 73 66)"/>
+      <use href="#flower" x="30" y="60" fill="#ffd9a0"/>
+      <use href="#flower" x="90" y="60" fill="#ffd9a0"/>
+      <use href="#flower" x="40" y="44" fill="#ff7aa8"/>
+      <use href="#flower" x="80" y="44" fill="#ffb3c9"/>
+      <use href="#flower" x="60" y="32" fill="#ff4f86"/>
+      <path d="M38 72 L82 72 L66 110 L54 110 Z" fill="#fff" stroke="#a8325e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M60 86 C50 78 46 90 60 88 C74 90 70 78 60 86Z M60 88 L54 98 M60 88 L66 98" fill="#ff7aa8" stroke="#a8325e" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <template id="clue2">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9bbd"/><stop offset="1" stop-color="#e0245e"/></linearGradient>
+      </defs>
+      <path d="M60 102 C20 76 12 52 24 36 C36 20 54 26 60 40 C66 26 84 20 96 36 C108 52 100 76 60 102Z" fill="url(#heartGrad)" stroke="#a8325e" stroke-width="2"/>
+      <ellipse cx="38" cy="44" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-35 38 44)"/>
+      <path d="M100 18 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z M18 88 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5Z" fill="#f7c948"/>
+    </svg>
+  </template>
+  <template id="clue3">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="88" cy="96" r="9" fill="#d9e8f5"/><circle cx="100" cy="92" r="12" fill="#d9e8f5"/><circle cx="112" cy="98" r="8" fill="#d9e8f5"/>
+      <path d="M4 116 Q14 98 30 90" fill="none" stroke="#a8325e" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+      <g transform="rotate(45 60 60)" fill="#fff" stroke="#a8325e" stroke-width="2" stroke-linejoin="round">
+        <path d="M60 50 L20 72 L20 80 L60 67 L100 80 L100 72 Z" fill="#ffb3c9"/>
+        <path d="M60 88 L45 99 L45 104 L60 98 L75 104 L75 99 Z" fill="#ffb3c9"/>
+        <rect x="54" y="16" width="12" height="84" rx="6"/>
+        <path d="M56 26 Q60 20 64 26" fill="#9cc9ee"/>
+      </g>
+    </svg>
+  </template>
+  <template id="clue4">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="66" r="30" fill="#fff" stroke="#a8325e" stroke-width="2"/>
+      <circle cx="60" cy="66" r="21" fill="none" stroke="#ffb3c9" stroke-width="2"/>
+      <path d="M60 76 C50 69 49 62 53 59 C56 57 59 58 60 61 C61 58 64 57 67 59 C71 62 70 69 60 76Z" fill="#ff7aa8"/>
+      <g fill="none" stroke="#a8325e" stroke-width="2.5" stroke-linecap="round">
+        <path d="M14 40 V56 Q14 62 20 62 Q26 62 26 56 V40 M20 40 V100"/>
+        <path d="M100 100 V40 Q110 50 106 70 L100 70"/>
+      </g>
+      <path d="M60 14 Q55 22 60 26 Q65 22 60 14Z" fill="#f7c948"/>
+      <rect x="57" y="26" width="6" height="8" rx="1" fill="#ffd9a0" stroke="#a8325e" stroke-width="1.5"/>
+    </svg>
+  </template>
 
   <div class="gift reveal card" style="max-width:520px;margin:0 20px 50px;margin-inline:auto;">
     <button id="gift" aria-label="Más confeti">🎁</button>
@@ -279,6 +385,8 @@
 (function(){
   /* ----- Contraseña ----- */
   const PASS = 'cuarenta';
+  const TEST_PASS = 'cuarenta1'; // modo prueba: pistas habilitadas ya y sin guardar el avance
+  let testMode = false;
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   const gate = document.getElementById('gate');
   const box = document.getElementById('gateBox');
@@ -287,7 +395,9 @@
   const main = document.getElementById('main');
 
   function tryOpen(){
-    if(norm(pw.value) === PASS){
+    const typed = norm(pw.value);
+    if(typed === PASS || typed === TEST_PASS){
+      if(typed === TEST_PASS) startTestMode();
       pw.blur();
       playSong(); // tiene que ir dentro del toque en "Abrir" para que el celular deje sonar
       musicBtn.classList.add('show');
@@ -398,7 +508,7 @@
   });
   // Confeti al tocar en cualquier parte de la página principal
   document.addEventListener('pointerdown', e=>{
-    if(main.classList.contains('show') && !e.target.closest('#gift, #music, .gallery, #lightbox')) burst(18, e.clientX, e.clientY);
+    if(main.classList.contains('show') && !e.target.closest('#gift, #music, .gallery, #lightbox, .clues')) burst(18, e.clientX, e.clientY);
   });
 
   /* ----- Galería ----- */
@@ -461,6 +571,85 @@
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if(Math.abs(dx) > 45) show(dx < 0 ? idx+1 : idx-1);
   });
+
+  /* ----- Pistas de los regalos ----- */
+  const UNLOCK = Date.UTC(2026, 11, 21, 7, 0, 0); // 21/12 a las 04:00 de Argentina (UTC-3)
+  const clues = document.getElementById('clues');
+  const cluesBtn = document.getElementById('cluesBtn');
+  const cluesNote = document.getElementById('cluesNote');
+  const clueGrid = document.getElementById('clueGrid');
+  const tiles = [...clueGrid.querySelectorAll('.clue')];
+  let opened = 0;
+  try { opened = Math.min(+localStorage.getItem('pistas') || 0, tiles.length); } catch(e){}
+  const ready = () => testMode || Date.now() >= UNLOCK;
+
+  function startTestMode(){
+    testMode = true;
+    opened = 0;
+    paintLock();
+    cluesNote.textContent = '🧪 Modo prueba: las pistas ya están habilitadas';
+  }
+
+  function timeLeft(){
+    const mins = Math.ceil((UNLOCK - Date.now()) / 60000);
+    if(mins <= 1) return 'Falta menos de un minuto';
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return 'Faltan ' + (h ? h + ' h ' : '') + (m ? m + ' min' : '');
+  }
+  function paintLock(){
+    if(ready()){
+      cluesBtn.classList.remove('locked');
+      cluesBtn.textContent = 'Quiero conocer pistas de mis regalos 🎁';
+      if(clueGrid.hidden) cluesNote.textContent = '';
+      return true;
+    }
+    cluesBtn.classList.add('locked');
+    cluesBtn.textContent = '🔒 Quiero conocer pistas de mis regalos';
+    cluesNote.textContent = 'Las pistas se habilitan el lunes 21/12 a las 4:00 (hora argentina) ⏳ ' + timeLeft();
+    return false;
+  }
+  function paintTiles(){
+    tiles.forEach((t,i)=>{
+      if(i < opened){
+        if(!t.classList.contains('open')){
+          t.replaceChildren(document.getElementById('clue' + (i+1)).content.cloneNode(true));
+          t.classList.add('open');
+          t.setAttribute('aria-label', 'Pista ' + (i+1));
+        }
+        t.disabled = false;
+        t.classList.remove('next');
+      } else {
+        t.disabled = i !== opened;
+        t.classList.toggle('next', i === opened);
+      }
+    });
+  }
+  function showGrid(){
+    cluesBtn.hidden = true;
+    clueGrid.hidden = false;
+    cluesNote.textContent = opened < tiles.length
+      ? '4 regalos por tus 40 ✨ Destapalos de a uno'
+      : '4 regalos por tus 40 ✨';
+    paintTiles();
+  }
+
+  if(!paintLock()){
+    const timer = setInterval(()=>{ if(paintLock()) clearInterval(timer); }, 20000);
+  } else if(opened){
+    showGrid();
+  }
+  cluesBtn.addEventListener('click', ()=>{
+    if(paintLock()) return showGrid();
+    clues.classList.remove('shake'); void clues.offsetWidth; clues.classList.add('shake');
+  });
+  tiles.forEach((t,i)=>t.addEventListener('click', ()=>{
+    if(i !== opened) return;
+    opened++;
+    if(!testMode) try { localStorage.setItem('pistas', opened); } catch(e){}
+    showGrid();
+    const r = t.getBoundingClientRect();
+    burst(90, r.left + r.width/2, r.top + r.height/2);
+  }));
 })();
 </script>
 </body>
