@@ -105,7 +105,7 @@
   .card p + p{margin-top:16px}
   .card .sign{font-family:'Great Vibes',cursive;font-size:36px;color:var(--gold);text-align:center;margin-top:20px}
 
-  .gift{text-align:center;padding:10px 20px 40px}
+  .gift{text-align:center;padding:26px 20px 30px}
   .gift button{
     font-size:78px;background:none;border:0;cursor:pointer;animation:beat 1.6s ease-in-out infinite;
     filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));
@@ -126,9 +126,9 @@
     font-family:'Great Vibes',cursive;font-weight:400;font-size:44px;color:var(--gold);text-align:center;
   }
   .moments .intro{max-width:520px;margin:12px auto 0;padding:0 24px;text-align:center;font-size:16px;line-height:1.7;opacity:.92}
-  .quote{margin:0;text-align:center;position:relative;padding-top:44px}
+  .quote{margin:0;text-align:center;position:relative;padding-top:78px}
   .quote::before{
-    content:'\201C';position:absolute;top:-6px;left:0;right:0;font-family:'Great Vibes',cursive;font-size:96px;line-height:1;color:var(--gold);
+    content:'\201C';position:absolute;top:18px;left:0;right:0;font-family:'Great Vibes',cursive;font-size:96px;line-height:1;color:var(--gold);
   }
   .quote blockquote{font-size:19px;line-height:1.7;font-style:italic;color:var(--cream)}
   .moments .hint{text-align:center;font-size:14px;opacity:.75;margin-top:20px}
@@ -364,10 +364,12 @@
     </svg>
   </template>
 
-  <div class="gift reveal card" style="max-width:520px;margin:0 20px 50px;margin-inline:auto;">
-    <button id="gift" aria-label="Más confeti">🎁</button>
-    <p>Tocá el regalo para más confeti 🎉</p>
-  </div>
+  <section>
+    <div class="gift reveal card">
+      <button id="gift" aria-label="Más confeti">🎁</button>
+      <p>Tocá el regalo para más confeti 🎉</p>
+    </div>
+  </section>
 
   <footer>Hecho con ❤️ para vos</footer>
 </main>
