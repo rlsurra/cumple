@@ -573,7 +573,7 @@
   });
 
   /* ----- Pistas de los regalos ----- */
-  const UNLOCK = Date.UTC(2026, 11, 21, 7, 0, 0); // 21/12 a las 04:00 de Argentina (UTC-3)
+  const UNLOCK = Date.UTC(2026, 11, 21, 3, 0, 0); // 21/12 a las 00:00 de Argentina (UTC-3)
   const clues = document.getElementById('clues');
   const cluesBtn = document.getElementById('cluesBtn');
   const cluesNote = document.getElementById('cluesNote');
@@ -590,12 +590,6 @@
     cluesNote.textContent = '🧪 Modo prueba: las pistas ya están habilitadas';
   }
 
-  function timeLeft(){
-    const mins = Math.ceil((UNLOCK - Date.now()) / 60000);
-    if(mins <= 1) return 'Falta menos de un minuto';
-    const h = Math.floor(mins / 60), m = mins % 60;
-    return 'Faltan ' + (h ? h + ' h ' : '') + (m ? m + ' min' : '');
-  }
   function paintLock(){
     if(ready()){
       cluesBtn.classList.remove('locked');
@@ -605,7 +599,7 @@
     }
     cluesBtn.classList.add('locked');
     cluesBtn.textContent = '🔒 Quiero conocer pistas de mis regalos';
-    cluesNote.textContent = 'Las pistas se habilitan el lunes 21/12 a las 4:00 (hora argentina) ⏳ ' + timeLeft();
+    cluesNote.textContent = 'Las pistas se habilitan a las 00:00 hs (hora argentina) ⏳';
     return false;
   }
   function paintTiles(){
